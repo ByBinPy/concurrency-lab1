@@ -4,14 +4,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DeveloperFeedingServiceTest {
+public class LockFreeDeveloperFeedingServiceTest {
     @Test
     public void testRightServiceConstructionResult() {
         int developersCount = 10;
         int waitersCount = 2;
         long bowlCount = 100;
-        assertDoesNotThrow(() -> new DeveloperFeedingService(developersCount, waitersCount, bowlCount));
-        DeveloperFeedingService feedingService = new DeveloperFeedingService(developersCount, waitersCount, bowlCount);
+        assertDoesNotThrow(() -> new LockFreeDeveloperFeedingService(developersCount, waitersCount, bowlCount));
+        LockFreeDeveloperFeedingService feedingService = new LockFreeDeveloperFeedingService(developersCount, waitersCount, bowlCount);
         assertEquals(developersCount, feedingService.getBowlsEaten().length);
     }
     @Test
@@ -19,6 +19,6 @@ public class DeveloperFeedingServiceTest {
         int developersCount = 10;
         int waitersCount = 5;
         long bowlCount = 100;
-        assertThrows(IllegalArgumentException.class, () -> new DeveloperFeedingService(developersCount, waitersCount, bowlCount));
+        assertThrows(IllegalArgumentException.class, () -> new LockFreeDeveloperFeedingService(developersCount, waitersCount, bowlCount));
     }
 }

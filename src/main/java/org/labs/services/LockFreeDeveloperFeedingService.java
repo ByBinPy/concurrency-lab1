@@ -7,7 +7,7 @@
     import java.util.concurrent.atomic.AtomicInteger;
     import java.util.concurrent.atomic.AtomicLong;
 
-    public class DeveloperFeedingService {
+    public class LockFreeDeveloperFeedingService {
 
         private static final boolean FREE_SPOON = false;
         private static final boolean BUSY_SPOON = true;
@@ -19,7 +19,7 @@
         private final Thread[] developers;
         private final AtomicLong bowlCount;
 
-        public DeveloperFeedingService(int developerCount, int waitersCount, long bowlCount) {
+        public LockFreeDeveloperFeedingService(int developerCount, int waitersCount, long bowlCount) {
             this.spoons = initSpoons(developerCount);
             this.developers = new Thread[developerCount];
             this.bowlCount = new AtomicLong(bowlCount);
